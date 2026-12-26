@@ -34,20 +34,22 @@ read_when:
 
     Older installs can also have `auth-profiles.json`, `auth.json`, `credentials/oauth.json`, or `agents/<agentId>/sessions/`. Run `openclaw doctor --fix` to import them.
 
-    The **workspace** holds AGENTS.md, memory files, and the agent's own skills. Set it with `agents.defaults.workspace` (default: `~/.openclaw/workspace`).
+    The **workspace** holds AGENTS.md, memory files, and the agent's own skills. Onboarding saves the path in the agent's own entry (`agents.entries.<agentId>.workspace`), and that value wins over the default. To move an onboarded agent, set `agents.entries.<agentId>.workspace`. `agents.defaults.workspace` (default: `~/.openclaw/workspace`) applies only to agents without their own entry.
 
   </Accordion>
 
   <Accordion title="Where should AGENTS.md / SOUL.md / USER.md / MEMORY.md live?">
     In the root of the **agent workspace**. Daily notes go in `memory/YYYY-MM-DD.md`. If you have an old lowercase `memory.md`, `openclaw doctor --fix` can merge it into `MEMORY.md`.
 
-    The default workspace is `~/.openclaw/workspace`. To change it:
+    The default workspace is `~/.openclaw/workspace`. To change it for one agent, set the `workspace` key in that agent's entry (onboarding saves one, so the default alone does not move that agent):
 
     ```json5
     {
-      agents: { defaults: { workspace: "~/.openclaw/workspace" } },
+      agents: { entries: { main: { workspace: "~/.openclaw/workspace" } } },
     }
     ```
+
+    `agents.defaults.workspace` is the root for agents without their own `workspace` entry; such an agent gets `<agents.defaults.workspace>/<agentId>`.
 
     If the bot "forgets" after a restart, check that the Gateway uses the same workspace each time. In remote mode, that is the workspace on the **Gateway host**.
 
@@ -96,6 +98,8 @@ read_when:
       },
     }
     ```
+
+    For an onboarded agent, set `agents.entries.<agentId>.workspace` instead; the per-agent entry wins over `agents.defaults.workspace`.
 
   </Accordion>
 

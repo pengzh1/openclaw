@@ -230,7 +230,7 @@ Suggested `.gitignore` starter:
     Clone the repo to the desired path (default `~/.openclaw/workspace`).
   </Step>
   <Step title="Update config">
-    In `~/.openclaw/openclaw.json`, set `agents.entries.<agentId>.workspace` to the cloned path. With only one agent, you can set `agents.defaults.workspace` instead.
+    In `~/.openclaw/openclaw.json`, set `agents.entries.<agentId>.workspace` to the cloned path. An onboarded agent has its own `workspace` entry and ignores `agents.defaults.workspace`; that default applies only to agents without their own entry.
   </Step>
   <Step title="Verify the workspace">
     Before you start the Gateway, run `openclaw agents list` and check the path. You do not need to run onboarding again.
